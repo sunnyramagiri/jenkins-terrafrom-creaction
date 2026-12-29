@@ -1,10 +1,14 @@
-resource "aws_instance" "test_ins11" {
-  ami           = var.ami_id
-  instance_type = var.instance_type
-  count         = var.instance_count
+resource "aws_instance" "test_ins" {
+  count         = 2
+  ami           = data.aws_ami.ubuntu.id
+  instance_type = "t3.micro"
 
   tags = {
-    Name = "${var.instance_name}-${count.index + 1}"
+    Name = "my-test-int-${count.index + 1}"
+  }
+
+  lifecycle {
+    prevent_destroy = true
   }
 }
 
