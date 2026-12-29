@@ -35,7 +35,7 @@ resource "aws_instance" "test_ins11" {
   }
 
   lifecycle {
-    prevent_destroy = true
+    prevent_destroy = false
   }
 }
 
