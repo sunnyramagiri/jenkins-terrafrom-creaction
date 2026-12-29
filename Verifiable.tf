@@ -10,7 +10,7 @@ variable "instance_name" {
 
 variable "ami_id" {
   type    = string
-  default = "ami-0864a011ed449f3f0"
+  default = "ami-0f65bf021ed19be40"
 }
 
 variable "instance_count" {
