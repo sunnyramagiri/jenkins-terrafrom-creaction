@@ -8,7 +8,7 @@ resource "aws_security_group" "ec2_sg" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["3.110.45.84/20"]
+    cidr_blocks = ["49.43.225.122/32"]
   }
 
   egress {
