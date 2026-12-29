@@ -5,7 +5,7 @@ variable "instance_type" {
 
 variable "instance_name" {
   type    = string
-  default = "my-test-int"
+  default = "test_ins"
 }
 
 variable "ami_id" {
