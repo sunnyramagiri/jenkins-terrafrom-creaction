@@ -1,4 +1,4 @@
-resource "aws_instance" "test_ins" {
+resource "aws_instance" "test_ins11" {
   ami           = var.ami_id
   instance_type = var.instance_type
   count         = var.instance_count
@@ -10,7 +10,7 @@ resource "aws_instance" "test_ins" {
 
 data "aws_ebs_volumes" "ec2_volumes" {
   for_each = {
-    for idx, instance in aws_instance.test_ins :
+    for idx, instance in aws_instance.test_ins11 :
     idx => instance.id
   }
 
