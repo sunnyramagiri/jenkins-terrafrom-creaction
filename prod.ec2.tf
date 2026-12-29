@@ -1,16 +1,18 @@
-resource "aws_instance" "test_ins" {
-  count         = 2
-  ami           = data.aws_ami.ubuntu.id
-  instance_type = "t3.micro"
+resource "aws_instance" "test_ins11" {
+  ami           = var.ami_id
+  instance_type = var.instance_type
+  count         = var.instance_count
 
   tags = {
-    Name = "my-test-int-${count.index + 1}"
-  }
+    Name = "${var.instance_name}-${count.index + 1}"
 
+  }
   lifecycle {
     prevent_destroy = true
   }
 }
+
+
 
 data "aws_ebs_volumes" "ec2_volumes" {
   for_each = {
